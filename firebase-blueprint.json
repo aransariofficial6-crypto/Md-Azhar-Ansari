@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "Media": {
+      "title": "Media",
+      "description": "Hospital photos and videos of facilities and services.",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "type": { "type": "string", "enum": ["image", "video"] },
+        "description": { "type": "string" },
+        "uploadedAt": { "type": "string", "format": "date-time" },
+        "title": { "type": "string" }
+      },
+      "required": ["url", "type", "uploadedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Patient feedback and ratings.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "userPhoto": { "type": "string", "format": "uri" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "rating", "comment", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/media/{mediaId}": {
+      "schema": "Media",
+      "description": "Collection of hospital media files."
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Collection of patient reviews."
+    },
+    "/config/branding": {
+      "schema": {
+        "title": "BrandingConfig",
+        "type": "object",
+        "properties": {
+          "logoUrl": { "type": "string", "format": "uri" }
+        }
+      },
+      "description": "Branding settings for the hospital."
+    }
+  }
+}

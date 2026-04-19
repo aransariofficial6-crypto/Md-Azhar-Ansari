@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-natural-bg: #FDFBF7; /* Ivory/Cream Base */
+  --color-natural-primary: #059669; /* Professional Emerald Green */
+  --color-natural-surface: #F9F6F1; /* Antique White - for cards/sections */
+  --color-natural-border: #E8E5E0;
+  --color-natural-muted: #F0EDE9; /* Warm Stone - for section alternating */
+  --color-natural-text: #111827;
+  --color-natural-accent: #ECFDF5; /* Soft Mint Tint */
+  --color-natural-secondary: #DC2626; /* Impactful Emergency Red */
+  
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+body {
+  background-color: var(--color-natural-bg);
+  color: var(--color-natural-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-heading {
+  font-family: var(--font-display);
+}

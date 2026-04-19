@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email == 'ar.ansariofficial6@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128;
+    }
+
+    function isValidMedia(data) {
+      return data.keys().hasAll(['url', 'type', 'uploadedAt']) &&
+             data.url is string && 
+             data.type in ['image', 'video'] &&
+             data.uploadedAt != null;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['name', 'rating', 'comment', 'createdAt']) &&
+             data.name is string && 
+             data.rating >= 1 && data.rating <= 5 &&
+             data.comment is string && data.comment.size() >= 1 &&
+             data.createdAt != null;
+    }
+
+    match /media/{mediaId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidMedia(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isSignedIn() && isValidReview(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /config/branding {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
